@@ -15,7 +15,7 @@
     --line:#2a3246; --line2:#3a445e;
     --text:#ffffff; --muted:#c2c9d8; --muted2:#a7b0c2;
     --stat:#d3d9e6;
-    --green:#2ee06f; --green-bg:rgba(46,224,111,.14);
+    --green:#EE3B7D; --green-bg:rgba(238,59,125,.14);
     --amber:#ffb020; --amber-bg:rgba(255,176,32,.14);
     --red:#ff4d5e; --red-bg:rgba(255,77,94,.16);
     --radius:16px;
@@ -25,7 +25,7 @@
   body{
     font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:
-      radial-gradient(900px 400px at 85% -50px, rgba(46,224,111,.08), transparent 60%),
+      radial-gradient(900px 400px at 85% -50px, rgba(238,59,125,.08), transparent 60%),
       var(--bg);
     color:var(--text);
     -webkit-font-smoothing:antialiased;
@@ -86,7 +86,7 @@
   tbody tr:last-child td{border-bottom:0}
   td.num{text-align:right;white-space:nowrap;font-weight:600}
   .rank{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--panel3);border:1px solid var(--line2);margin:0 auto;color:#fff}
-  tr.rank-1 .rank{background:var(--green);color:#06130b;border-color:var(--green)}
+  tr.rank-1 .rank{background:var(--green);color:#130610;border-color:var(--green)}
   tr.rank-2 .rank{background:#e5e7eb;color:#111827;border-color:#e5e7eb}
   tr.rank-3 .rank{background:#b7791f;color:#fff;border-color:#b7791f}
   .rep-name{font-size:24px;font-weight:700;line-height:1.25;color:#fff}
@@ -152,7 +152,7 @@
     }
     tbody td.stat::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
     tr.team-row td{padding:0}
-    tr.team-row td.stat{border-top:1px solid rgba(46,224,111,.25)}
+    tr.team-row td.stat{border-top:1px solid rgba(238,59,125,.25)}
     .team-tag{font-size:12px}
   }
   @media print{
@@ -228,7 +228,7 @@
 <td class="num stat" data-label="Bookings">0</td>
 <td class="num stat money" data-label="Booked Total">$0.00</td>
 <td class="win-cell"><div class="win"><span class="win-num" style="color:var(--muted)">na</span><span class="win-bar"><b style="width:0%"></b></span></div></td></tr><tr class="team-row">
-<td class="rank-cell"><div class="rank" style="background:var(--green);color:#06130b;border-color:var(--green)">&#10003;</div></td>
+<td class="rank-cell"><div class="rank" style="background:var(--green);color:#130610;border-color:var(--green)">&#10003;</div></td>
 <td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
 <td class="num stat" data-label="Leads Received">19</td>
 <td class="num stat" data-label="Quotes Sent">11</td>
@@ -264,7 +264,7 @@
 <td class="rep-cell"><div class="rep-name">Spencer Harootunian</div></td>
 <td class="num stat" data-label="Bookings">0</td>
 <td class="num stat money" data-label="Booked Total">$0.00</td></tr><tr class="team-row">
-<td class="rank-cell"><div class="rank" style="background:var(--green);color:#06130b;border-color:var(--green)">&#10003;</div></td>
+<td class="rank-cell"><div class="rank" style="background:var(--green);color:#130610;border-color:var(--green)">&#10003;</div></td>
 <td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
 <td class="num stat" data-label="Bookings">11</td>
 <td class="num stat money" data-label="Booked Total">$17,551.95</td></tr></tbody></table></div>
