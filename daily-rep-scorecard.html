@@ -15,7 +15,7 @@
     --line:#2a3246; --line2:#3a445e;
     --text:#ffffff; --muted:#c2c9d8; --muted2:#a7b0c2;
     --stat:#d3d9e6;
-    --green:#2ee06f; --pink:#EE3B7D; --green-bg:rgba(46,224,111,.14); --pink-bg:rgba(238,59,125,.14);
+    --green:#2ee06f; --pink:#EE3B7D; --pink-dim:#9E2B57; --green-bg:rgba(46,224,111,.14); --pink-bg:rgba(238,59,125,.14);
     --amber:#ffb020; --amber-bg:rgba(255,176,32,.14);
     --red:#ff4d5e; --red-bg:rgba(255,77,94,.16);
     --radius:16px;
@@ -103,9 +103,9 @@
   .is-green{color:var(--green)} .is-green i,.fill-green{background:var(--green)}
   .is-amber{color:var(--amber)} .is-amber i,.fill-amber{background:var(--amber)}
   .is-red{color:var(--red)} .is-red i,.fill-red{background:var(--red)}
-  tr.team-row td{background:transparent;border-top:2px solid var(--pink);border-bottom:0;font-weight:700;color:#fff;padding-top:28px;padding-bottom:8px}
+  tr.team-row td{background:transparent;border-top:2px solid var(--pink-dim);border-bottom:0;font-weight:700;color:#fff;padding-top:28px;padding-bottom:8px}
   tr.team-row .rep-name{font-size:22px}
-  .team-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);font-weight:800;margin-top:4px}
+  .team-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-dim);font-weight:800;margin-top:4px}
 
   @media (max-width:900px){
     .kpis{grid-template-columns:repeat(3,1fr)}
@@ -131,7 +131,7 @@
       background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
       padding:20px 18px 8px;margin:0 0 14px;
     }
-    tbody tr.team-row{border-top:2px solid var(--pink)}
+    tbody tr.team-row{border-top:2px solid var(--pink-dim)}
     tbody td{border:0;padding:0;display:block}
     tbody td.rank-cell{order:1;flex:none;width:auto;margin-right:12px}
     .rank{width:38px;height:38px;font-size:16px}
@@ -152,7 +152,7 @@
     }
     tbody td.stat::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
     tr.team-row td{padding:0}
-    tr.team-row td.stat{border-top:1px solid rgba(238,59,125,.25)}
+    tr.team-row td.stat{border-top:1px solid rgba(158,43,87,.35)}
     .team-tag{font-size:12px}
   }
   @media print{
