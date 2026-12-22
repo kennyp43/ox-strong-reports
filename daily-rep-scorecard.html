@@ -15,7 +15,7 @@
     --line:#2a3246; --line2:#3a445e;
     --text:#ffffff; --muted:#c2c9d8; --muted2:#a7b0c2;
     --stat:#d3d9e6;
-    --green:#EE3B7D; --green-bg:rgba(238,59,125,.14);
+    --green:#2ee06f; --pink:#EE3B7D; --green-bg:rgba(46,224,111,.14); --pink-bg:rgba(238,59,125,.14);
     --amber:#ffb020; --amber-bg:rgba(255,176,32,.14);
     --red:#ff4d5e; --red-bg:rgba(255,77,94,.16);
     --radius:16px;
@@ -37,16 +37,16 @@
 
   .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
   .brand{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff}
-  .brand span{color:var(--green)}
+  .brand span{color:var(--pink)}
   .live{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px var(--green-bg);display:block;flex:none}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--pink-bg);display:block;flex:none}
 
   .hero{margin-bottom:8px}
   .hero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(52px,7vw,80px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;margin:0 0 16px;font-weight:700;color:#fff}
-  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero h1 em{font-style:normal;color:var(--pink)}
   .summary{font-size:clamp(19px,2.6vw,24px);line-height:1.45;color:#e8ecf3;margin:0;font-weight:500;max-width:760px}
   .date-big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(30px,4.5vw,44px);line-height:1.05;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:0 0 14px}
-  .date-big span{color:var(--green)}
+  .date-big span{color:var(--pink)}
   .meta{margin-top:14px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
   .money{white-space:nowrap !important}
   .standards{margin-top:22px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:20px 24px 14px}
@@ -66,7 +66,7 @@
   .kpi{min-width:0;padding:0}
   .kpi .dot{width:9px;height:9px;border-radius:50%;margin-bottom:14px;background:var(--line2)}
   .kpi .dot.d-amber{background:var(--amber)}
-  .kpi .dot.d-green{background:var(--green)}
+  .kpi .dot.d-green{background:var(--pink)}
   .kpi .value{font-size:clamp(30px,3.4vw,40px);line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
   .kpi .label{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;line-height:1.35}
 
@@ -86,7 +86,7 @@
   tbody tr:last-child td{border-bottom:0}
   td.num{text-align:right;white-space:nowrap;font-weight:600}
   .rank{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--panel3);border:1px solid var(--line2);margin:0 auto;color:#fff}
-  tr.rank-1 .rank{background:var(--green);color:#130610;border-color:var(--green)}
+  tr.rank-1 .rank{background:var(--pink);color:#130610;border-color:var(--pink)}
   tr.rank-2 .rank{background:#e5e7eb;color:#111827;border-color:#e5e7eb}
   tr.rank-3 .rank{background:#b7791f;color:#fff;border-color:#b7791f}
   .rep-name{font-size:24px;font-weight:700;line-height:1.25;color:#fff}
@@ -103,9 +103,9 @@
   .is-green{color:var(--green)} .is-green i,.fill-green{background:var(--green)}
   .is-amber{color:var(--amber)} .is-amber i,.fill-amber{background:var(--amber)}
   .is-red{color:var(--red)} .is-red i,.fill-red{background:var(--red)}
-  tr.team-row td{background:transparent;border-top:2px solid var(--green);border-bottom:0;font-weight:700;color:#fff;padding-top:28px;padding-bottom:8px}
+  tr.team-row td{background:transparent;border-top:2px solid var(--pink);border-bottom:0;font-weight:700;color:#fff;padding-top:28px;padding-bottom:8px}
   tr.team-row .rep-name{font-size:22px}
-  .team-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:800;margin-top:4px}
+  .team-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);font-weight:800;margin-top:4px}
 
   @media (max-width:900px){
     .kpis{grid-template-columns:repeat(3,1fr)}
@@ -131,7 +131,7 @@
       background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
       padding:20px 18px 8px;margin:0 0 14px;
     }
-    tbody tr.team-row{border-top:2px solid var(--green)}
+    tbody tr.team-row{border-top:2px solid var(--pink)}
     tbody td{border:0;padding:0;display:block}
     tbody td.rank-cell{order:1;flex:none;width:auto;margin-right:12px}
     .rank{width:38px;height:38px;font-size:16px}
@@ -228,7 +228,7 @@
 <td class="num stat" data-label="Bookings">0</td>
 <td class="num stat money" data-label="Booked Total">$0.00</td>
 <td class="win-cell"><div class="win"><span class="win-num" style="color:var(--muted)">na</span><span class="win-bar"><b style="width:0%"></b></span></div></td></tr><tr class="team-row">
-<td class="rank-cell"><div class="rank" style="background:var(--green);color:#130610;border-color:var(--green)">&#10003;</div></td>
+<td class="rank-cell"><div class="rank" style="background:var(--pink);color:#130610;border-color:var(--pink)">&#10003;</div></td>
 <td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
 <td class="num stat" data-label="Leads Received">19</td>
 <td class="num stat" data-label="Quotes Sent">11</td>
@@ -264,7 +264,7 @@
 <td class="rep-cell"><div class="rep-name">Spencer Harootunian</div></td>
 <td class="num stat" data-label="Bookings">0</td>
 <td class="num stat money" data-label="Booked Total">$0.00</td></tr><tr class="team-row">
-<td class="rank-cell"><div class="rank" style="background:var(--green);color:#130610;border-color:var(--green)">&#10003;</div></td>
+<td class="rank-cell"><div class="rank" style="background:var(--pink);color:#130610;border-color:var(--pink)">&#10003;</div></td>
 <td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
 <td class="num stat" data-label="Bookings">11</td>
 <td class="num stat money" data-label="Booked Total">$17,551.95</td></tr></tbody></table></div>
