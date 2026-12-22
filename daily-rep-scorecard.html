@@ -49,9 +49,17 @@
   .date-big span{color:var(--green)}
   .meta{margin-top:14px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
   .money{white-space:nowrap !important}
-  .legend-line{margin-top:18px;font-size:15px;color:var(--muted);font-weight:600;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-  .legend-line span{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;line-height:1.45}
-  .legend-line i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+  .standards{margin-top:22px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:20px 24px 14px}
+  .std-title{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .std-row{display:flex;align-items:center;gap:20px;padding:10px 0;font-size:16.5px}
+  .std-row + .std-row{border-top:1px solid var(--line)}
+  .std-name{color:#fff;font-weight:700;min-width:140px;flex:none}
+  .std-bands{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+  .std-bands .dot{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+  .std-bands .dot.g{background:var(--green)}
+  .std-bands .dot.a{background:var(--amber)}
+  .std-bands .dot.r{background:var(--red)}
+  .std-bands .dot:not(:first-child){margin-left:18px}
 
   /* KPI numbers first, one open strip, no boxes inside boxes */
   .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:32px 28px;margin:40px 0 0;padding:32px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -68,11 +76,11 @@
   /* Leaderboard: name biggest, booking % second, stats smaller and muted */
   .board{background:transparent;border:0;border-radius:0;overflow:visible}
   table{width:100%;border-collapse:collapse;table-layout:fixed}
-  thead th{background:transparent;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:0 10px 16px;word-break:normal;overflow-wrap:normal;border-bottom:2px solid var(--line2);vertical-align:bottom;line-height:1.3}
+  thead th{background:transparent;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:0 10px 16px;word-break:normal;overflow-wrap:normal;border-bottom:2px solid var(--line2);vertical-align:bottom;line-height:1.3}
   thead th.num{text-align:right}
   thead th:first-child{padding-left:8px}
   thead th:last-child{padding-right:8px}
-  tbody td{padding:26px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.4;color:var(--stat)}
+  tbody td{padding:26px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums;font-size:17px;line-height:1.4;color:var(--stat)}
   tbody td:first-child{padding-left:8px}
   tbody td:last-child{padding-right:8px}
   tbody tr:last-child td{border-bottom:0}
@@ -81,14 +89,14 @@
   tr.rank-1 .rank{background:var(--green);color:#06130b;border-color:var(--green)}
   tr.rank-2 .rank{background:#e5e7eb;color:#111827;border-color:#e5e7eb}
   tr.rank-3 .rank{background:#b7791f;color:#fff;border-color:#b7791f}
-  .rep-name{font-size:20px;font-weight:700;line-height:1.25;color:#fff}
+  .rep-name{font-size:22px;font-weight:700;line-height:1.25;color:#fff}
   .flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
   .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
   .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
   .pill.amber{background:var(--amber-bg);color:#ffd166}
   .pill.red{background:var(--red-bg);color:#ff9aa3}
   .win{display:flex;flex-direction:column;gap:9px;align-items:flex-end}
-  .win-num{font-size:27px;font-weight:800;line-height:1;display:inline-flex;align-items:center;gap:8px}
+  .win-num{font-size:30px;font-weight:800;line-height:1;display:inline-flex;align-items:center;gap:8px}
   .win-num i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
   .win-bar{width:100%;max-width:110px;height:6px;background:#2a3246;border-radius:999px;overflow:hidden}
   .win-bar b{display:block;height:100%;border-radius:999px}
@@ -107,7 +115,7 @@
     .topbar{margin-bottom:32px}
     .hero h1{font-size:54px}
     .summary{font-size:20px}
-    .legend-line{font-size:13px;gap:6px 18px}
+    .std-row{flex-direction:column;align-items:flex-start;gap:6px}.std-name{min-width:0}
     .kpis{grid-template-columns:repeat(2,1fr);gap:30px 20px;margin:32px 0 0;padding:28px 0 32px}
     .kpi:last-child{grid-column:span 2}
     .kpi .value{font-size:38px}
@@ -166,35 +174,41 @@
 <div class="kpi"><div class="dot"></div><div class="value">7</div><div class="label">Bookings</div></div>
 <div class="kpi"><div class="dot d-amber"></div><div class="value">37%</div><div class="label">Team Booking %</div></div>
 </div>
-<div class="legend-line" aria-label="Standards"><span style="font-weight:800;color:#fff;letter-spacing:.06em">STANDARDS</span><span>Booking %: <b style="color:var(--green)">50%+</b> green, <b style="color:var(--amber)">33 to 50</b> yellow, <b style="color:var(--red)">under 33</b> red</span><span>Calls Out: <b style="color:var(--green)">80+</b> green, <b style="color:var(--amber)">65 to 80</b> yellow, <b style="color:var(--red)">under 65</b> red</span><span>Talk Time: <b style="color:var(--green)">4 hrs+</b> green, <b style="color:var(--amber)">2.5 to 4 hrs</b> yellow, <b style="color:var(--red)">under 2.5 hrs</b> red</span><span>Speed to Lead: <b style="color:var(--green)">under 5 min</b></span></div>
+<div class="standards" aria-label="Standards">
+      <div class="std-title">Standards</div>
+      <div class="std-row"><span class="std-name">Booking %</span><span class="std-bands"><i class="dot g"></i>50% or more<i class="dot a"></i>33 to 50%<i class="dot r"></i>Under 33%</span></div>
+      <div class="std-row"><span class="std-name">Calls Out</span><span class="std-bands"><i class="dot g"></i>80 or more<i class="dot a"></i>65 to 80<i class="dot r"></i>Under 65</span></div>
+      <div class="std-row"><span class="std-name">Talk Time</span><span class="std-bands"><i class="dot g"></i>4 hrs or more<i class="dot a"></i>2.5 to 4 hrs<i class="dot r"></i>Under 2.5 hrs</span></div>
+      <div class="std-row"><span class="std-name">Speed to Lead</span><span class="std-bands"><i class="dot g"></i>Under 5 min<i class="dot r"></i>5 min or more</span></div>
+    </div>
 <div class="section-head"><h2>Lead Received</h2></div>
 <div class="board"><table>
 <colgroup><col style="width:6%"><col style="width:26%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:18%"></colgroup>
 <thead><tr><th scope="col" style="text-align:center">Rank</th><th scope="col">Rep</th><th scope="col" class="num">Leads Received</th><th scope="col" class="num">Quotes Sent</th><th scope="col" class="num">Bookings</th><th scope="col" class="num">Booked Total</th><th scope="col" class="num">Booking %</th></tr></thead>
 <tbody><tr class="rep-row rank-1">
 <td class="rank-cell"><div class="rank">1</div></td>
-<td class="rep-cell"><div class="rep-name">Jacob Blacker</div><div class="flags"><span class="pill amber">Low lead load</span></div></td>
+<td class="rep-cell"><div class="rep-name">Jacob Blacker</div></td>
 <td class="num stat" data-label="Leads Received">8</td>
 <td class="num stat" data-label="Quotes Sent">4</td>
 <td class="num stat" data-label="Bookings">4</td>
 <td class="num stat money" data-label="Booked Total">$12,893.95</td>
 <td class="win-cell"><div class="win"><span class="win-num is-green"><i></i>50%</span><span class="win-bar"><b class="fill-green" style="width:50%"></b></span></div></td></tr><tr class="rep-row rank-2">
 <td class="rank-cell"><div class="rank">2</div></td>
-<td class="rep-cell"><div class="rep-name">Carly Giddings</div><div class="flags"><span class="pill amber">Low lead load</span></div></td>
+<td class="rep-cell"><div class="rep-name">Carly Giddings</div></td>
 <td class="num stat" data-label="Leads Received">2</td>
 <td class="num stat" data-label="Quotes Sent">1</td>
 <td class="num stat" data-label="Bookings">1</td>
 <td class="num stat money" data-label="Booked Total">$522.50</td>
 <td class="win-cell"><div class="win"><span class="win-num is-green"><i></i>50%</span><span class="win-bar"><b class="fill-green" style="width:50%"></b></span></div></td></tr><tr class="rep-row rank-3">
 <td class="rank-cell"><div class="rank">3</div></td>
-<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div><div class="flags"><span class="pill amber">Low lead load</span></div></td>
+<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div></td>
 <td class="num stat" data-label="Leads Received">6</td>
 <td class="num stat" data-label="Quotes Sent">3</td>
 <td class="num stat" data-label="Bookings">2</td>
 <td class="num stat money" data-label="Booked Total">$1,563.00</td>
 <td class="win-cell"><div class="win"><span class="win-num is-amber"><i></i>33%</span><span class="win-bar"><b class="fill-amber" style="width:33%"></b></span></div></td></tr><tr class="rep-row">
 <td class="rank-cell"><div class="rank">4</div></td>
-<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div><div class="flags"><span class="pill amber">Low lead load</span></div></td>
+<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div></td>
 <td class="num stat" data-label="Leads Received">3</td>
 <td class="num stat" data-label="Quotes Sent">3</td>
 <td class="num stat" data-label="Bookings">0</td>
@@ -266,35 +280,35 @@
 <td class="num stat" data-label="Inbound Leads">4</td>
 <td class="num stat" data-label="Outbound Leads">2</td>
 <td class="num stat is-green" data-label="Speed to Lead Avg">1.5 min</td></tr><tr class="rep-row">
-<td class="rep-cell"><div class="rep-name">Carly Giddings</div><div class="flags"><span class="pill amber">Low activity</span><span class="pill red">High dials, low talk</span></div></td>
+<td class="rep-cell"><div class="rep-name">Carly Giddings</div></td>
 <td class="num stat is-amber" data-label="Calls Out">70</td>
 <td class="num stat" data-label="Inbound Calls">13</td>
 <td class="num stat is-red" data-label="Talk Time">2:00:02</td>
 <td class="num stat" data-label="Inbound Leads">1</td>
 <td class="num stat" data-label="Outbound Leads">1</td>
 <td class="num stat is-red" data-label="Speed to Lead Avg">5.8 min</td></tr><tr class="rep-row">
-<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div><div class="flags"><span class="pill amber">Low activity</span></div></td>
+<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div></td>
 <td class="num stat is-red" data-label="Calls Out">3</td>
 <td class="num stat" data-label="Inbound Calls">8</td>
 <td class="num stat is-red" data-label="Talk Time">1:48:44</td>
 <td class="num stat" data-label="Inbound Leads">4</td>
 <td class="num stat" data-label="Outbound Leads">0</td>
 <td class="num stat is-green" data-label="Speed to Lead Avg">0.0 min</td></tr><tr class="rep-row">
-<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div><div class="flags"><span class="pill amber">Low activity</span></div></td>
+<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div></td>
 <td class="num stat is-red" data-label="Calls Out">16</td>
 <td class="num stat" data-label="Inbound Calls">16</td>
 <td class="num stat is-red" data-label="Talk Time">2:01:38</td>
 <td class="num stat" data-label="Inbound Leads">1</td>
 <td class="num stat" data-label="Outbound Leads">1</td>
 <td class="num stat is-red" data-label="Speed to Lead Avg">8.7 min</td></tr><tr class="rep-row">
-<td class="rep-cell"><div class="rep-name">Tai Giustibelli</div><div class="flags"><span class="pill amber">Low activity</span></div></td>
+<td class="rep-cell"><div class="rep-name">Tai Giustibelli</div></td>
 <td class="num stat is-red" data-label="Calls Out">1</td>
 <td class="num stat" data-label="Inbound Calls">0</td>
 <td class="num stat is-red" data-label="Talk Time">0:03:51</td>
 <td class="num stat" data-label="Inbound Leads">0</td>
 <td class="num stat" data-label="Outbound Leads">0</td>
 <td class="num stat" data-label="Speed to Lead Avg">No leads</td></tr><tr class="rep-row">
-<td class="rep-cell"><div class="rep-name">Spencer Harootunian</div><div class="flags"><span class="pill amber">Low activity</span></div></td>
+<td class="rep-cell"><div class="rep-name">Spencer Harootunian</div></td>
 <td class="num stat is-red" data-label="Calls Out">0</td>
 <td class="num stat" data-label="Inbound Calls">0</td>
 <td class="num stat is-red" data-label="Talk Time">0:00:00</td>
