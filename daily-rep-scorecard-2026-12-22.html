@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Daily Rep Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090c; --panel:#10131a; --panel2:#171b24; --panel3:#1d222e;
+    --line:#2a3246; --line2:#3a445e;
+    --text:#ffffff; --muted:#c2c9d8; --muted2:#a7b0c2;
+    --stat:#d3d9e6;
+    --green:#2ee06f; --pink:#EE3B7D; --pink-dim:#9E2B57; --green-bg:rgba(46,224,111,.14); --pink-bg:rgba(238,59,125,.14);
+    --amber:#ffb020; --amber-bg:rgba(255,176,32,.14);
+    --red:#ff4d5e; --red-bg:rgba(255,77,94,.16);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 400px at 85% -50px, rgba(238,59,125,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    padding:36px 24px 72px;
+    padding-bottom:max(72px, env(safe-area-inset-bottom,0px));
+    line-height:1.5;
+  }
+  .wrap{max-width:1120px;margin:0 auto}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+  .brand{font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+  .brand span{color:var(--pink)}
+  .live{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .live i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px var(--pink-bg);display:block;flex:none}
+
+  .hero{margin-bottom:8px}
+  .hero h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(52px,7vw,80px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;margin:0 0 16px;font-weight:700;color:#fff}
+  .hero h1 em{font-style:normal;color:var(--pink)}
+  .summary{font-size:clamp(19px,2.6vw,24px);line-height:1.45;color:#e8ecf3;margin:0;font-weight:500;max-width:760px}
+  .date-big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(30px,4.5vw,44px);line-height:1.05;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+  .date-big span{color:var(--pink)}
+  .meta{margin-top:14px;font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .money{white-space:nowrap !important}
+  .standards{margin-top:22px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:20px 24px 14px}
+  .std-title{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .std-row{display:flex;align-items:center;gap:20px;padding:10px 0;font-size:16.5px}
+  .std-row + .std-row{border-top:1px solid var(--line)}
+  .std-name{color:#fff;font-weight:700;min-width:140px;flex:none}
+  .std-bands{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+  .std-bands .dot{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+  .std-bands .dot.g{background:var(--green)}
+  .std-bands .dot.a{background:var(--amber)}
+  .std-bands .dot.r{background:var(--red)}
+  .std-bands .dot:not(:first-child){margin-left:18px}
+
+  /* KPI numbers first, one open strip, no boxes inside boxes */
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:32px 28px;margin:40px 0 0;padding:32px 0 36px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kpi{min-width:0;padding:0}
+  .kpi .dot{width:9px;height:9px;border-radius:50%;margin-bottom:14px;background:var(--line2)}
+  .kpi .dot.d-amber{background:var(--amber)}
+  .kpi .dot.d-green{background:var(--pink)}
+  .kpi .value{font-size:clamp(30px,3.4vw,40px);line-height:1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff}
+  .kpi .label{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;line-height:1.35}
+
+  .section-head{margin:48px 0 22px}
+  .section-head h2{font-family:"Barlow Condensed",sans-serif;font-size:38px;line-height:1;text-transform:uppercase;letter-spacing:.02em;margin:0;color:#fff}
+
+  /* Leaderboard: name biggest, booking % second, stats smaller and muted */
+  .board{background:transparent;border:0;border-radius:0;overflow:visible}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  thead th{background:transparent;color:var(--muted);font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:0 10px 16px;word-break:normal;overflow-wrap:normal;border-bottom:2px solid var(--line2);vertical-align:bottom;line-height:1.3}
+  thead th.num{text-align:right}
+  thead th:first-child{padding-left:8px}
+  thead th:last-child{padding-right:8px}
+  tbody td{padding:26px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums;font-size:19px;line-height:1.4;color:var(--stat)}
+  tbody td:first-child{padding-left:8px}
+  tbody td:last-child{padding-right:8px}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{text-align:right;white-space:nowrap;font-weight:600}
+  .rank{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--panel3);border:1px solid var(--line2);margin:0 auto;color:#fff}
+  tr.rank-1 .rank{background:var(--pink);color:#130610;border-color:var(--pink)}
+  tr.rank-2 .rank{background:#e5e7eb;color:#111827;border-color:#e5e7eb}
+  tr.rank-3 .rank{background:#b7791f;color:#fff;border-color:#b7791f}
+  .rep-name{font-size:24px;font-weight:700;line-height:1.25;color:#fff}
+  .flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+  .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  .pill.amber{background:var(--amber-bg);color:#ffd166}
+  .pill.red{background:var(--red-bg);color:#ff9aa3}
+  .win{display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+  .win-num{font-size:33px;font-weight:800;line-height:1;display:inline-flex;align-items:center;gap:8px}
+  .win-num i{width:9px;height:9px;border-radius:50%;display:block;flex:none}
+  .win-bar{width:100%;max-width:110px;height:6px;background:#2a3246;border-radius:999px;overflow:hidden}
+  .win-bar b{display:block;height:100%;border-radius:999px}
+  .is-green{color:var(--green)} .is-green i,.fill-green{background:var(--green)}
+  .is-amber{color:var(--amber)} .is-amber i,.fill-amber{background:var(--amber)}
+  .is-red{color:var(--red)} .is-red i,.fill-red{background:var(--red)}
+  tr.team-row td{background:transparent;border-top:2px solid var(--pink-dim);border-bottom:0;font-weight:700;color:#fff;padding-top:28px;padding-bottom:8px}
+  tr.team-row .rep-name{font-size:22px}
+  .team-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink-dim);font-weight:800;margin-top:4px}
+
+  @media (max-width:900px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:640px){
+    body{padding:24px 18px 56px;padding-bottom:max(56px, env(safe-area-inset-bottom,0px))}
+    .topbar{margin-bottom:32px}
+    .hero h1{font-size:54px}
+    .summary{font-size:20px}
+    .std-row{flex-direction:column;align-items:flex-start;gap:6px}.std-name{min-width:0}
+    .kpis{grid-template-columns:repeat(2,1fr);gap:30px 20px;margin:32px 0 0;padding:28px 0 32px}
+    .kpi:last-child{grid-column:span 2}
+    .kpi .value{font-size:clamp(30px,3.4vw,40px)}
+    .date-big{font-size:27px}
+    .section-head{margin:40px 0 18px}
+    .section-head h2{font-size:34px}
+    /* Phone: one clean card per rep, stats in a 2 column mini grid */
+    .board{background:transparent;border:0;overflow:visible}
+    table,thead,tbody{display:block;width:100%}
+    thead{display:none}
+    tbody tr.rep-row,tbody tr.team-row{
+      display:flex;flex-wrap:wrap;align-items:flex-start;
+      background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+      padding:20px 18px 8px;margin:0 0 14px;
+    }
+    tbody tr.team-row{border-top:2px solid var(--pink-dim)}
+    tbody td{border:0;padding:0;display:block}
+    tbody td.rank-cell{order:1;flex:none;width:auto;margin-right:12px}
+    .rank{width:38px;height:38px;font-size:16px}
+    tbody td.rep-cell{order:2;flex:1 1 0;min-width:0;padding-top:2px}
+    .rep-name{font-size:23px}
+    .pill{font-size:12px}
+    tbody td.win-cell{order:3;flex:none;width:auto;text-align:right;padding-top:2px}
+    .win{align-items:flex-end;gap:0}
+    .win::before{content:"Booking %";display:block;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+    .win-num{font-size:31px}
+    .win-bar{display:none}
+    tbody td.stat{
+      order:4;flex:0 0 50%;width:50%;
+      display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+      padding:13px 10px 13px 0;margin-top:14px;
+      border-top:1px solid var(--line);
+      text-align:left;font-size:17px;color:var(--stat);
+    }
+    tbody td.stat::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+    tr.team-row td{padding:0}
+    tr.team-row td.stat{border-top:1px solid rgba(158,43,87,.35)}
+    .team-tag{font-size:12px}
+  }
+  @media print{
+    body{background:#08090c;padding:0}
+    .kpis,tr{break-inside:avoid}
+    .kpi,.board{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+.shoutout{margin:14px 0 4px;padding:12px 16px;background:var(--panel);border:1px solid var(--border);border-radius:12px;font-size:16px}.so-label{color:var(--pink);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-right:10px}.daynav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 2px;font-size:14px}.daynav a{color:var(--pink);text-decoration:none;font-weight:700}.dn-label{color:var(--muted)}.dn-pick{color:var(--muted)}.dn-pick input{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;color-scheme:dark}</style>
+</head>
+<body>
+<main class="wrap">
+<div class="topbar"><div class="brand">Ox Strong <span>Moving</span></div><div class="live"><i></i> Scoreboard</div></div>
+<header class="hero"><h1>Daily Rep<br><em>Scorecard</em></h1>
+<p class="date-big">Tuesday, <span>December 22, 2026</span></p></header>
+<div class="kpis" aria-label="Team totals for December 22, 2026">
+<div class="kpi"><div class="dot"></div><div class="value">10:48:33</div><div class="label">Team Talk Time</div></div>
+<div class="kpi"><div class="dot"></div><div class="value">126</div><div class="label">Outbound Calls</div></div>
+<div class="kpi"><div class="dot"></div><div class="value">13</div><div class="label">Quotes Sent</div></div>
+<div class="kpi"><div class="dot"></div><div class="value">7</div><div class="label">Bookings</div></div>
+<div class="kpi"><div class="dot" style="background:var(--red)"></div><div class="value">27%</div><div class="label">Team Booking %</div></div>
+</div>
+<div class="shoutout"><span class="so-label">Biggest booking of the day</span> Clifton Elasivich &middot; $4,121.64 &middot; booked by Isaiah Gordon</div>
+<nav class="daynav"><a href="daily-rep-scorecard-2026-12-21.html">&larr; Dec 21</a><span class="dn-label">Viewing Tue, Dec 22, 2026</span><label class="dn-pick">Go to day <input type="date" id="daypick" min="2026-12-21" max="2026-12-22" value="2026-12-22"></label></nav>
+<script>document.getElementById('daypick').addEventListener('change',function(){if(this.value){window.location.href='daily-rep-scorecard-'+this.value+'.html';}});</script>
+<div class="standards" aria-label="Standards">
+      <div class="std-title">Standards</div>
+      <div class="std-row"><span class="std-name">Booking %</span><span class="std-bands"><i class="dot g"></i>50% or more<i class="dot a"></i>33 to 50%<i class="dot r"></i>Under 33%</span></div>
+      <div class="std-row"><span class="std-name">Calls Out</span><span class="std-bands"><i class="dot g"></i>80 or more<i class="dot a"></i>65 to 80<i class="dot r"></i>Under 65</span></div>
+      <div class="std-row"><span class="std-name">Talk Time</span><span class="std-bands"><i class="dot g"></i>4 hrs or more<i class="dot a"></i>2.5 to 4 hrs<i class="dot r"></i>Under 2.5 hrs</span></div>
+      <div class="std-row"><span class="std-name">Speed to Lead</span><span class="std-bands"><i class="dot g"></i>Under 5 min<i class="dot r"></i>5 min or more</span></div>
+    </div>
+<div class="section-head"><h2>Lead Received</h2></div>
+<div class="board"><table>
+<colgroup><col style="width:6%"><col style="width:26%"><col style="width:11%"><col style="width:12%"><col style="width:12%"><col style="width:15%"><col style="width:18%"></colgroup>
+<thead><tr><th scope="col" style="text-align:center">Rank</th><th scope="col">Rep</th><th scope="col" class="num">Leads Received</th><th scope="col" class="num">Quotes Sent</th><th scope="col" class="num">Bookings</th><th scope="col" class="num">Booked Total</th><th scope="col" class="num">Booking %</th></tr>
+<tr class="rep-row rank-1">
+<td class="rank-cell"><div class="rank">1</div></td>
+<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div></td>
+<td class="num stat" data-label="Leads Received">1</td>
+<td class="num stat" data-label="Quotes Sent">1</td>
+<td class="num stat" data-label="Bookings">1</td>
+<td class="num stat money" data-label="Booked Total">$908.20</td>
+<td class="win-cell"><div class="win"><span class="win-num is-green"><i></i>100%</span><span class="win-bar"><b class="fill-green" style="width:100%"></b></span></div></td></tr>
+<tr class="rep-row rank-2">
+<td class="rank-cell"><div class="rank">2</div></td>
+<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div></td>
+<td class="num stat" data-label="Leads Received">6</td>
+<td class="num stat" data-label="Quotes Sent">6</td>
+<td class="num stat" data-label="Bookings">2</td>
+<td class="num stat money" data-label="Booked Total">$7,272.31</td>
+<td class="win-cell"><div class="win"><span class="win-num is-amber"><i></i>33%</span><span class="win-bar"><b class="fill-amber" style="width:33%"></b></span></div></td></tr>
+<tr class="rep-row rank-3">
+<td class="rank-cell"><div class="rank">3</div></td>
+<td class="rep-cell"><div class="rep-name">Carly Giddings</div></td>
+<td class="num stat" data-label="Leads Received">8</td>
+<td class="num stat" data-label="Quotes Sent">2</td>
+<td class="num stat" data-label="Bookings">2</td>
+<td class="num stat money" data-label="Booked Total">$1,125.00</td>
+<td class="win-cell"><div class="win"><span class="win-num is-red"><i></i>25%</span><span class="win-bar"><b class="fill-red" style="width:25%"></b></span></div></td></tr>
+<tr class="rep-row">
+<td class="rank-cell"><div class="rank">4</div></td>
+<td class="rep-cell"><div class="rep-name">Jacob Blacker</div></td>
+<td class="num stat" data-label="Leads Received">5</td>
+<td class="num stat" data-label="Quotes Sent">2</td>
+<td class="num stat" data-label="Bookings">1</td>
+<td class="num stat money" data-label="Booked Total">$1,210.00</td>
+<td class="win-cell"><div class="win"><span class="win-num is-red"><i></i>20%</span><span class="win-bar"><b class="fill-red" style="width:20%"></b></span></div></td></tr>
+<tr class="rep-row">
+<td class="rank-cell"><div class="rank">5</div></td>
+<td class="rep-cell"><div class="rep-name">Tai Giustibelli</div></td>
+<td class="num stat" data-label="Leads Received">6</td>
+<td class="num stat" data-label="Quotes Sent">2</td>
+<td class="num stat" data-label="Bookings">1</td>
+<td class="num stat money" data-label="Booked Total">$1,512.50</td>
+<td class="win-cell"><div class="win"><span class="win-num is-red"><i></i>17%</span><span class="win-bar"><b class="fill-red" style="width:17%"></b></span></div></td></tr>
+<tr class="rep-row">
+<td class="rank-cell"><div class="rank">6</div></td>
+<td class="rep-cell"><div class="rep-name">Spencer Harootunian</div></td>
+<td class="num stat" data-label="Leads Received">0</td>
+<td class="num stat" data-label="Quotes Sent">0</td>
+<td class="num stat" data-label="Bookings">0</td>
+<td class="num stat money" data-label="Booked Total">$0.00</td>
+<td class="win-cell"><div class="win"><span class="win-num" style="color:var(--muted)">na</span><span class="win-bar"><b style="width:0%"></b></span></div></td></tr>
+<tr class="team-row">
+<td class="rank-cell"><div class="rank" style="background:var(--pink-dim);border-color:var(--pink-dim)">&#10003;</div></td>
+<td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
+<td class="num stat" data-label="Leads Received">26</td><td class="num stat" data-label="Quotes Sent">13</td><td class="num stat" data-label="Bookings">7</td><td class="num stat money" data-label="Booked Total">$12,028.01</td><td class="win-cell"><div class="win"><span class="win-num is-red"><i></i>27%</span><span class="win-bar"><b class="fill-red" style="width:27%"></b></span></div></td></tr>
+</tbody></table></div>
+<div class="section-head"><h2>Booked by Date Booked</h2></div>
+<div class="board"><table>
+<colgroup><col style="width:6%"><col style="width:40%"><col style="width:22%"><col style="width:32%"></colgroup>
+<thead><tr><th scope="col" style="text-align:center">Rank</th><th scope="col">Rep</th><th scope="col" class="num">Bookings</th><th scope="col" class="num">Booked Total</th></tr>
+<tr class="rep-row rank-1">
+<td class="rank-cell"><div class="rank">1</div></td>
+<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div></td>
+<td class="num stat" data-label="Bookings">4</td>
+<td class="num stat money" data-label="Booked Total">$11,889.44</td></tr>
+<tr class="rep-row rank-2">
+<td class="rank-cell"><div class="rank">2</div></td>
+<td class="rep-cell"><div class="rep-name">Jacob Blacker</div></td>
+<td class="num stat" data-label="Bookings">2</td>
+<td class="num stat money" data-label="Booked Total">$2,761.73</td></tr>
+<tr class="rep-row rank-3">
+<td class="rank-cell"><div class="rank">3</div></td>
+<td class="rep-cell"><div class="rep-name">Tai Giustibelli</div></td>
+<td class="num stat" data-label="Bookings">2</td>
+<td class="num stat money" data-label="Booked Total">$2,637.50</td></tr>
+<tr class="rep-row ">
+<td class="rank-cell"><div class="rank">4</div></td>
+<td class="rep-cell"><div class="rep-name">Carly Giddings</div></td>
+<td class="num stat" data-label="Bookings">2</td>
+<td class="num stat money" data-label="Booked Total">$1,125.00</td></tr>
+<tr class="rep-row ">
+<td class="rank-cell"><div class="rank">5</div></td>
+<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div></td>
+<td class="num stat" data-label="Bookings">1</td>
+<td class="num stat money" data-label="Booked Total">$908.20</td></tr>
+<tr class="rep-row ">
+<td class="rank-cell"><div class="rank">6</div></td>
+<td class="rep-cell"><div class="rep-name">Spencer Harootunian</div></td>
+<td class="num stat" data-label="Bookings">0</td>
+<td class="num stat money" data-label="Booked Total">$0.00</td></tr>
+<tr class="team-row">
+<td class="rank-cell"><div class="rank" style="background:var(--pink-dim);border-color:var(--pink-dim)">&#10003;</div></td>
+<td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
+<td class="num stat" data-label="Bookings">11</td><td class="num stat money" data-label="Booked Total">$19,321.87</td></tr>
+</tbody></table></div>
+<div class="section-head"><h2>Inputs</h2></div>
+<div class="board"><table>
+<colgroup><col style="width:24%"><col style="width:10%"><col style="width:13%"><col style="width:11%"><col style="width:13%"><col style="width:13%"><col style="width:16%"></colgroup>
+<thead><tr><th scope="col">Rep</th><th scope="col" class="num">Calls Out</th><th scope="col" class="num">Inbound Calls</th><th scope="col" class="num">Talk Time</th><th scope="col" class="num">Inbound Leads</th><th scope="col" class="num">Outbound Leads</th><th scope="col" class="num">Speed to Lead Avg</th></tr>
+<tr class="rep-row">
+<td class="rep-cell"><div class="rep-name">Jacob Blacker</div></td>
+<td class="num stat is-red" data-label="Calls Out">44</td>
+<td class="num stat" data-label="Inbound Calls">12</td>
+<td class="num stat is-amber" data-label="Talk Time">2:57:14</td>
+<td class="num stat" data-label="Inbound Leads">4</td>
+<td class="num stat" data-label="Outbound Leads">0</td>
+<td class="num stat is-green" data-label="Speed to Lead Avg">0.0 min</td></tr>
+<tr class="rep-row">
+<td class="rep-cell"><div class="rep-name">Tai Giustibelli</div></td>
+<td class="num stat is-red" data-label="Calls Out">49</td>
+<td class="num stat" data-label="Inbound Calls">10</td>
+<td class="num stat is-amber" data-label="Talk Time">2:48:33</td>
+<td class="num stat" data-label="Inbound Leads">3</td>
+<td class="num stat" data-label="Outbound Leads">3</td>
+<td class="num stat is-green" data-label="Speed to Lead Avg">1.2 min</td></tr>
+<tr class="rep-row">
+<td class="rep-cell"><div class="rep-name">Isaiah Gordon</div></td>
+<td class="num stat is-red" data-label="Calls Out">14</td>
+<td class="num stat" data-label="Inbound Calls">14</td>
+<td class="num stat is-red" data-label="Talk Time">2:19:59</td>
+<td class="num stat" data-label="Inbound Leads">5</td>
+<td class="num stat" data-label="Outbound Leads">1</td>
+<td class="num stat is-green" data-label="Speed to Lead Avg">2.0 min</td></tr>
+<tr class="rep-row">
+<td class="rep-cell"><div class="rep-name">Carly Giddings</div></td>
+<td class="num stat is-red" data-label="Calls Out">15</td>
+<td class="num stat" data-label="Inbound Calls">9</td>
+<td class="num stat is-red" data-label="Talk Time">1:41:36</td>
+<td class="num stat" data-label="Inbound Leads">3</td>
+<td class="num stat" data-label="Outbound Leads">4</td>
+<td class="num stat is-red" data-label="Speed to Lead Avg">11.3 min</td></tr>
+<tr class="rep-row">
+<td class="rep-cell"><div class="rep-name">Kenny Pabilonia</div></td>
+<td class="num stat is-red" data-label="Calls Out">4</td>
+<td class="num stat" data-label="Inbound Calls">4</td>
+<td class="num stat is-red" data-label="Talk Time">1:01:11</td>
+<td class="num stat" data-label="Inbound Leads">1</td>
+<td class="num stat" data-label="Outbound Leads">0</td>
+<td class="num stat is-green" data-label="Speed to Lead Avg">0.0 min</td></tr>
+<tr class="rep-row">
+<td class="rep-cell"><div class="rep-name">Spencer Harootunian</div></td>
+<td class="num stat is-red" data-label="Calls Out">0</td>
+<td class="num stat" data-label="Inbound Calls">0</td>
+<td class="num stat is-red" data-label="Talk Time">0:00:00</td>
+<td class="num stat" data-label="Inbound Leads">0</td>
+<td class="num stat" data-label="Outbound Leads">0</td>
+<td class="num stat " data-label="Speed to Lead Avg">No leads</td></tr>
+<tr class="team-row">
+<td class="rep-cell"><div class="rep-name">Team</div><div class="team-tag">All reps together</div></td>
+<td class="num stat" data-label="Calls Out">126</td>
+<td class="num stat" data-label="Inbound Calls">49</td>
+<td class="num stat" data-label="Talk Time">10:48:33</td>
+<td class="num stat" data-label="Inbound Leads">16</td>
+<td class="num stat" data-label="Outbound Leads">8</td>
+<td class="num stat is-green" data-label="Speed to Lead Avg">4.1 min</td></tr>
+</tbody></table></div>
+</main>
+</body>
+</html>
